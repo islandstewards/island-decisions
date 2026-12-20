@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Island Stewards | Public meetings and policy in San Juan County</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173f3a;--paper:#fbf9f1;--green:#176356;--muted:#49625d;--line:#ccd6ca;--gold:#eab354;--rust:#91451d;--blue:#24677a;--white:#fffef9;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+body,h1,h2,h3,h4,p,dl,dd{margin:0}
+[hidden]{display:none!important}
+button,a,summary,input,textarea,select{font:inherit;color:inherit;accent-color:var(--green)}
+button,a,summary,select{cursor:pointer}
+button,select{border:1px solid #95aea1;min-height:42px;border-radius:6px;background:var(--white);padding:8px 15px;font-weight:600;font-size:15px}
+button:hover,select:hover{background:#e1ece4;border-color:var(--green)}
+a,summary,.link{color:var(--green);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+a[href^="https"]:after{content:'';font:16px Arial}
+a:hover,.link:hover,summary:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #b45927;outline-offset:3px}
+.link{padding:0;border:none;background:transparent;font-size:15px;text-decoration:underline}
+.fill,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.fill:hover,button[aria-pressed=true]:hover{background:var(--green)}
+.wrap{max-width:1340px;padding-inline:clamp(18px,4.5vw,64px);margin:auto}
+.row,.brand,.tabs,.buttons,.badge,.filters,.meta,.event,.line,.mark,.summary{display:flex;align-items:center}
+.row{justify-content:space-between;gap:14px}
+.brand,.tabs button,.buttons,.filters,.meta,.line{gap:10px}
+.buttons,.filters,.meta{flex-wrap:wrap}
+header{min-height:66px}
+.brand{font:26px Georgia,serif;letter-spacing:-.8px}
+.mark{border-radius:50%;padding:6px;background:var(--ink);color:#f3d289}
+.kicker,.tag,dt,.caption{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;line-height:1.5}
+.kicker{color:#345852}
+.hero{position:relative;overflow:hidden;background:#f1ecd9}
+#vista{position:absolute;inset:0 0 0 30%;mask-image:linear-gradient(90deg,transparent,#0002 22%,#000 58%)}
+#vista svg{width:100%;height:100%;display:block}
+#vista:after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.52;mix-blend-mode:overlay}
+.hero .wrap{position:relative;padding-block:clamp(25px,2.8vw,42px)}
+h1,h2,h3,h4{font:normal 26px/1.16 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,4vw,62px);letter-spacing:-.045em;margin:7px 0 10px}
+.hero p{font-size:clamp(16px,1.36vw,19px);max-width:min(54%,565px);line-height:1.45}
+h2{font-size:clamp(29px,2.5vw,38px)}
+.tabs{gap:clamp(18px,3.4vw,54px);border-bottom:1px solid #a6bba9}
+.tabs button{display:flex;align-items:center;justify-content:center;padding:17px 1px 14px;min-height:62px;border-radius:0;border:none;border-bottom:4px solid transparent;color:var(--muted);background:transparent;font-size:16px;line-height:1.2}
+.tabs button[aria-pressed=true]{border-color:var(--green);color:var(--ink)}
+.tabs button:hover{color:var(--green);background:#edf0e6}
+.tabs svg,.line svg{flex-shrink:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(310px,1fr);gap:clamp(25px,3.5vw,56px);align-items:start}
+section{padding:31px 0 34px}
+.intro{margin-top:7px;color:var(--muted);max-width:66ch}
+.filters{margin:18px 0;gap:8px}
+.filters button{min-height:39px;font-size:14px;padding:7px 15px;border-radius:30px}
+aside{background:#edf1e6;border:1px solid #d3ddcd;padding:23px clamp(18px,2vw,30px);border-radius:12px}
+aside h2{font-size:29px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--white);margin-bottom:14px}
+.summary{gap:18px;align-items:flex-start;padding:20px;list-style:none;font-weight:400;color:inherit}
+summary::-webkit-details-marker{display:none}
+.summary:hover{color:inherit}
+.summary:hover h3,.summary:hover .open{text-decoration:underline;text-underline-offset:4px}
+.summary:focus-visible{border-radius:8px}
+.picture{width:92px;height:96px;flex:none;overflow:hidden;border-radius:6px}
+.picture svg{display:block;width:100%;height:100%}
+.tag{color:var(--green);letter-spacing:.075em}
+.state .tag{color:var(--blue)}
+.federal .tag{color:var(--rust)}
+.meta{gap:8px;color:var(--muted);font-size:13px;font-weight:600}
+.meta .status{border-left:1px solid #a1b6a7;padding-left:9px}
+.summary h3{margin:6px 0;font-size:clamp(22px,1.95vw,29px)}
+.summary p{line-height:1.48;color:#2f4d48}
+.open{display:block;font-size:14px;color:var(--green);font-weight:bold;margin-top:10px}
+.open:after{content:'Read the brief  +'}
+[open] .open:after{content:'Close the brief  −'}
+.brief{padding:0 23px 24px}
+dl{border-top:1px solid var(--line)}
+dt{color:var(--green);margin:17px 0 3px}
+.brief .buttons{margin-top:17px}
+.sources{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:15px}
+.small,footer{font-size:14px;color:var(--muted)}
+.event{gap:16px;align-items:flex-start;padding:21px 0;border-bottom:1px solid #c6d3c3}
+.date{width:58px;flex:none;background:var(--white);border-radius:6px;text-align:center;border:1px solid #b9cabc;overflow:hidden}
+.date span{display:block;background:var(--green);font-size:12px;color:white;font-weight:bold;letter-spacing:.105em;text-transform:uppercase;padding:3px}
+.date b{display:block;font:29px/1.25 Georgia,serif}
+.date small{display:block;font-size:12px;padding-bottom:3px}
+.event h3{font-size:22px;margin-bottom:5px}
+.event b.time{display:block;font-size:15px;margin:4px 0}
+.event .small{margin:3px 0}
+aside>.fill{width:100%;margin:20px 0 0}
+aside .fine{margin-top:14px}
+.event .sources{margin-top:9px}
+.event p{margin-top:8px}
+.event .link{min-height:35px}
+.spaced{margin-top:20px}
+.list{padding-left:20px;margin-bottom:0}
+.list li+li{margin-top:14px}
+label{display:block;font-weight:600;margin:18px 0 6px}
+textarea,select{width:100%;background:var(--white);border:1px solid #8fa69a;border-radius:6px;padding:11px;display:block;font-size:16px;line-height:1.4}
+textarea{resize:vertical;font-weight:400}
+#topic{margin-bottom:12px}
+.fieldnote{padding:15px 18px;background:#e8f0ea;border-left:4px solid var(--green)}
+.write details{margin:18px 0}
+.write summary{padding:8px 0}
+label.check{display:flex;align-items:flex-start;gap:10px;font-size:15px;overflow-wrap:anywhere}
+input[type=checkbox]{width:19px;height:19px;margin:2px 0;flex:none}
+#notice{min-height:28px;font-size:15px;margin-top:8px;font-weight:bold}
+footer{border-top:1px solid var(--line);padding-block:18px 32px}
+dialog{max-width:min(500px,92%);border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:26px}
+dialog::backdrop{background:#173f3a77}
+dialog p,aside p{margin-top:10px}
+@media(max-width:930px){
+ .grid{grid-template-columns:minmax(0,1.65fr) minmax(268px,1fr);gap:20px}
+ .picture{width:65px;height:72px}.summary{gap:13px;padding:16px}
+ .event{gap:11px}.tabs button{font-size:15px}.tabs{gap:22px}.date{width:49px}
+ .filters{gap:6px}.filters button{padding-inline:11px}
+}
+@media(max-width:810px){
+ .grid{grid-template-columns:1fr}
+ .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+ .tabs button{flex-direction:column;gap:5px;padding:12px 3px 10px;height:100%}
+ #vista{left:22%;mask-image:linear-gradient(90deg,transparent,#0002 32%,#000 73%)}
+ .hero p{max-width:62%}.picture{width:86px;height:90px}.event h3{font-size:23px}
+}
+@media(max-width:600px){
+ header{min-height:57px}.brand{font-size:21px;gap:6px}.mark{padding:4px}.mark svg{width:20px;height:20px}
+ header .link{font-size:13px}.hero .wrap{padding-block:20px 108px}.hero p{max-width:100%;font-size:15px}
+ h1{font-size:clamp(31px,8.5vw,43px);margin-block:7px}
+ #vista{inset:auto 0 0;height:113px;mask-image:linear-gradient(180deg,transparent,#000 31%)}
+ .kicker{font-size:10.5px}.tabs button{font-size:13px;text-wrap:balance}
+ section{padding-block:22px}.filters{margin:14px 0}.filters button{font-size:13px;padding:6px 10px;min-height:39px}
+ .summary{display:block;padding:16px}.picture{float:right;width:60px;height:64px;margin:0 0 6px 9px}
+ .summary h3{font-size:23px}.summary p{clear:both;font-size:15px}.meta{gap:4px 7px;font-size:12px}.tag{font-size:11px}
+ .brief{padding:0 16px 20px}.row{gap:6px}footer.row{display:block}
+ .event h3{font-size:21px}.event .sources{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:365px){.brand{font-size:18px}.filters button{padding-inline:8px}.picture{display:none}.tabs button{font-size:12px}.wrap{padding-inline:13px}}
+.reviewbar{background:#173f3a;color:#fffdf6;font-size:14px}.reviewbar .row{min-height:38px;gap:12px}.reviewbar .link{color:#ffdd99;font-size:14px;flex:none}.reviewbar strong{color:#ffdd99}
+#brief-housing{border-color:#98b5a5;margin:0;border-radius:10px 10px 0 0}
+.storylink{padding:5px 18px;border:1px solid #98b5a5;border-top:none;border-radius:0 0 10px 10px;margin-bottom:14px;background:#edf1e6;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.storylink .link{text-align:left}.storylink .small{font-size:13px}
+.story{max-width:730px;overflow-wrap:anywhere}.story>.kicker{margin:17px 0 8px}.story h2{font-size:clamp(33px,3.3vw,48px)}
+.story h3,#dispatch aside h3{margin:24px 0 12px}.story p,.story li{font-size:17px;line-height:1.63;margin-top:14px}
+.story .lead{font:22px/1.45 Georgia,serif;color:#285950}.story .small{font-size:14px}
+.example{padding:clamp(15px,2.2vw,27px);background:#edf1e6;border:1px solid #c7d7c5;border-radius:10px;margin:25px 0}
+.example h3{margin:6px 0}.unitrow{display:flex;gap:23px;align-items:center;margin-bottom:12px}.unitrow input{width:85%;margin:0;height:36px}.unitrow output{font:bold 24px Georgia}
+#homes{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:480px;margin-top:20px}
+#homes svg{width:100%;height:auto}#math{font-weight:bold;font-size:18px}
+#pasteResult{font-weight:bold;margin-top:14px}#syncDialog{max-width:min(92%,640px);max-height:90vh}#syncDialog textarea{font-size:16px}
+@media(max-width:600px){.reviewbar,.reviewbar .link{font-size:12px}.reviewbar .row{padding-block:3px}.storylink{flex-wrap:wrap;gap:2px;padding:10px 14px}.storylink .link{min-height:32px}.story .lead{font-size:20px}.story p{font-size:16px}}
+body{background:var(--paper);color:var(--ink)}
+:root{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f5f4e9;--paper:#122421;--green:#96edd1;--muted:#c7dcd7;--white:#1d3532;--rust:#ffc395;--blue:#a7e2ff;--line:#56736e}
+[data-theme=dark] :is(.summary p,.story .lead,.kicker){color:var(--ink)}
+[data-theme=dark] :is(.example,aside,.storylink,.fieldnote){background:#233f39;border-color:#739890}
+[data-theme=dark] :is(.fill,button[aria-pressed=true],.date span){color:#102d27;background:#a3e7cd;border-color:#a3e7cd}
+[data-theme=dark] :is(.fill:hover,button[aria-pressed=true]:hover){background:#cef9e9}
+[data-theme=dark] .tabs button[aria-pressed=true]{color:#a3e7cd;background:transparent;border-color:#a3e7cd}
+[data-theme=dark] :is(button,select):hover{background:#34574f}
+[data-theme=dark] .mark{background:#32534b}
+[data-theme=dark] .hero{background:#19332f}
+[data-theme=dark] #vista{opacity:.76;mask-image:linear-gradient(90deg,transparent 20%,#0001 40%,#000 77%)}
+[data-theme=dark] .hero .wrap{ text-shadow:0 1px 4px #10231f }
+[data-theme=dark] :focus-visible{outline-color:#ffcf84}
+[data-theme=dark] #homes{background:#edf1e6;border-radius:6px;padding:8px}
+@media(max-width:600px){[data-theme=dark] #vista{mask-image:linear-gradient(180deg,transparent,#000 34%)}}
+.reviewbar .link:hover{background:#254d47;color:#ffeac1}
+#syncDialog{color:var(--ink)}.small,.kicker,.tag,.meta,.caption{font-size:14px}select{appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;background-repeat:no-repeat;background-size:6px 6px}
+#sheetMeetings .event{overflow-wrap:anywhere}#sheetMeetings h3{margin:5px 0}
+</style>
+</head>
+<body>
+<header class="wrap row"><div class="brand"><span class="mark" id="symbol"></span>Island Stewards</div><button class="link" id="about">How this works</button></header>
+<div class="hero"><div id="vista" aria-hidden="true"></div><div class="wrap">
+<div class="kicker">Community participation &nbsp; / &nbsp; San Juan County, WA</div>
+<h1>Island decisions</h1>
+<p>See what’s changing in the San Juan Islands, find a public meeting and tell decision-makers what matters to you.</p>
+</div></div>
+<main class="wrap">
+<nav class="tabs" aria-label="Explore island decisions">
+<button data-view="watch" aria-pressed="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 21H4V3H17V10M7 7H14M7 11H11M7 15H10M19 18L23 22"/><circle cx="16" cy="15" r="4"/></svg>Policy &amp; Development Watch</button>
+<button data-view="calendar" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 2V8M16 2V8M7 14H10M13 14H16M7 17H10"/></svg>Community Calendar</button>
+<button data-view="say" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4H21V17H11L5 21V17H3ZM7 9H17M7 12H14"/></svg>Have Your Say</button>
+</nav>
+<noscript>Enable JavaScript to view the policy briefs and calendar. You can also visit the <a href="https://sjclandbank.org/events-calendar/">Land Bank calendar</a>.</noscript>
+<section class="grid" id="watch" aria-label="Policy and development watch">
+<div><h2>What’s changing?</h2><p class="intro">Read the local impact, see who decides and check the original source.</p>
+<div class="filters" role="group" aria-label="Filter by level of government">
+<button aria-pressed="true" data-level="All">All levels</button><button aria-pressed="false" data-level="County">County</button><button aria-pressed="false" data-level="State">State</button><button aria-pressed="false" data-level="Federal">Federal</button>
+</div>
+<div id="briefs"></div></div>
+<aside><h2>Upcoming meetings</h2><p class="small">All times are Pacific.</p><div id="next"></div><button class="fill" data-go="calendar">View community calendar</button>
+<p class="small fine">Check the official agenda before making travel plans. Meeting dates can change.</p></aside></section>
+<section hidden id="dispatch" class="grid" aria-label="Island Stewards Dispatch">
+<article class="story">
+<button class="link" data-back>Back to the brief</button>
+<div class="kicker">Dispatches &nbsp; / &nbsp; Housing &nbsp; / &nbsp; December 19, 2026</div>
+<h2>What would a housing tax refund buy here?</h2>
+<p class="lead">A builder is planning 20 homes. If a local tax refund helps make ten of them affordable for 40 years, how do we find out what the public got for its money?</p>
+<p>One question matters before we do the math. Would those ten homes have been built at an affordable price anyway? A project that needs a little help to get built and one that is already fully funded could look the same on paper.</p>
+<h3>Two decisions, two chances to weigh in</h3>
+<p>Washington’s <a href="https://lawfilesext.leg.wa.gov/Biennium/2027-28/Htm/Bills/House%20Bills/1042.htm">prefiled HB 1042</a> would give local governments a choice beginning in 2028. First, lawmakers would have to pass the bill and it would have to become law. Then a local government could hold a public hearing and decide whether to offer the refund.</p>
+<p>An eligible developer would pay the tax first. After the project met the requirements, the participating government would refund its share of eligible sales and use taxes on construction materials and work. The refund would go to the developer. A tenant would benefit through an affordable home.</p>
+<div class="example">
+<div class="kicker">Try a hypothetical project</div>
+<h3>How many homes would have to stay affordable?</h3>
+<label for="units">Total homes in the project</label><div class="unitrow"><input type="range" min="2" max="40" value="20" step="1" id="units"><output for="units" id="unitCount">20</output></div>
+<div class="buttons" role="group" aria-label="Minimum affordable share"><button data-share="50" aria-pressed="true">Bill as filed · 50%</button><button data-share="75" aria-pressed="false">Survey alternative · 75%</button></div>
+<div id="homes" aria-hidden="true"></div>
+<p id="math" aria-live="polite"></p>
+<p class="small">Green homes show the minimum, rounded up to a whole home. Other homes could also be affordable. The 75% option is an Island Stewards question. The bill sets a 50% minimum.</p>
+</div>
+<h3>Affordable to whom?</h3>
+<p>The proposal includes households earning up to 120% of the area’s median family income, adjusted for household size. Its rental definition counts most utilities and sets a ceiling of 30% of monthly household income. A household earning $4,000 a month, for example, would have a $1,200 ceiling including those utilities. That example illustrates the calculation. Actual eligibility depends on household size, income and location.</p>
+<h3>What we can learn from three islands</h3>
+<p>In October, <a href="https://www.sanjuancountywa.gov/m/newsflash/Home/Detail/2267">San Juan County backed three projects</a>. Lee’s Landing in Friday Harbor and Waldron Commons received construction funding. Pea Patch Townhomes on Orcas received operating and maintenance funding. A construction refund addresses a different need from keeping a building running year after year. Those awards tell us nothing certain about which projects could qualify in the future.</p>
+<h3>What to ask at a local hearing</h3>
+<ul class="list"><li>How many additional homes would the refund make possible, and what would residents pay each month?</li><li>How much revenue would the town or county return per affordable home? What work might that leave unfunded?</li><li>Who would check the developer’s annual reports for 40 years?</li><li>How would the project meet summer water demand? Local planning and zoning rules would still apply.</li></ul>
+<p>Which answer would change your mind? You can draft a message to lawmakers below. Island Stewards is not collecting responses on this page.</p>
+<div class="buttons spaced"><button class="fill" data-write="housing">Draft a message</button><button data-back>Return to the brief</button></div>
+</article>
+<aside><div class="kicker">Source notes</div><h3>HB 1042 · Washington</h3><p>Prefiled December 11, 2026. This reading covers the original version.</p>
+<p><a href="https://lawfilesext.leg.wa.gov/Biennium/2027-28/Htm/Bills/House%20Bills/1042.htm">Read the full bill</a></p>
+<ul class="list small"><li>Sections 1–2 cover income, the local hearing and the choice to participate.</li><li>Sections 3–4 cover applications and project approval.</li><li>Sections 8–10 cover refunds, annual reports and repayment.</li><li>Section 13 gives the proposed start date.</li></ul>
+<p><a href="https://app.leg.wa.gov/BillSummary/?BillNumber=1042&amp;Year=2027">Check bill history</a></p>
+<p><a href="https://www.sanjuancountywa.gov/m/newsflash/Home/Detail/2267">Read the county awards</a></p>
+<p class="small">The 20 homes in the illustration are hypothetical. This page makes no estimate of actual tax savings or new construction.</p></aside>
+</section>
+<section class="grid" hidden id="calendar" aria-label="Community calendar">
+<div><h2>Community calendar</h2><p class="intro">Upcoming public meetings in Pacific time. Check the latest agenda for remote access and how to comment.</p>
+<div id="meetings"></div></div>
+<aside><h2>More local sources</h2>
+<p>These organizations post their own updates. A regular schedule can change around holidays.</p>
+<ul class="list">
+<li><a href="https://www.orcasfire.org/board-of-fire-commissioners">Orcas Fire &amp; Rescue</a><br>Board notices and meeting information.</li>
+<li><a href="https://sjclandbank.org/events-calendar/">Conservation Land Bank</a><br>Commission meetings and preserve events.</li>
+<li><a href="https://www.sanjuanislandscd.org/agendas-and-minutes">Islands Conservation District</a><br>Board meetings, special sessions and minutes.</li>
+<li><a href="https://www.seadocsociety.org/blog">SeaDoc Society</a><br>Marine research and community news.</li>
+<li><a href="https://www.sanjuancountywa.gov/">San Juan County</a><br>County announcements and public notices.</li>
+</ul></aside></section>
+<section class="grid write" hidden id="say" aria-label="Have your say">
+<div><h2>Have your say</h2>
+<p class="intro">Write a question or describe one local effect. You can add as much detail as you like.</p>
+<label for="topic">What do you want to write about?</label><select id="topic"></select>
+<div class="fieldnote"><p id="hint"></p><button class="link" id="review">Read the policy brief</button></div>
+<label for="point">What would you like decision-makers to know or do?</label>
+<textarea id="point" rows="3" maxlength="3200" autocomplete="off"></textarea>
+<details id="more"><summary>Add a benefit, a concern or a suggested change</summary>
+<label for="benefit">What would help you or your community?</label><textarea id="benefit" rows="2" maxlength="2300" autocomplete="off"></textarea>
+<label for="concern">What are you concerned about?</label><textarea id="concern" rows="2" maxlength="2300" autocomplete="off"></textarea>
+<label for="change">What would you change?</label><textarea id="change" rows="2" maxlength="2300" autocomplete="off"></textarea></details>
+<div id="address"></div>
+<button class="fill spaced" id="make">Prepare my draft</button>
+<div id="output" hidden>
+<label for="draft">Review and edit your message</label>
+<textarea id="draft" rows="9" autocomplete="off"></textarea>
+<div class="buttons spaced"><button class="fill" id="copy">Copy message</button><button id="mail">Open email draft</button><a id="feedback">Open WSF feedback form</a></div>
+</div>
+<p id="notice" role="status"></p>
+</div>
+<aside><h2>Who to contact</h2><p id="recipient"></p>
+<p class="small" id="explain"></p><p class="small" id="contactSource"></p>
+<hr style="border:0;border-top:1px solid #b8cbbd;margin:22px 0">
+<h3>Community reports</h3>
+<p>No Island Stewards questionnaire is open here. A message to an agency goes separately and won’t be counted as a survey response.</p>
+<p class="small">The page keeps drafts in this tab only. Closing or refreshing it clears them. Nothing is sent automatically. Avoid including sensitive personal details.</p>
+</aside></section>
+<footer class="row"><span>Island Stewards &nbsp; · &nbsp; San Juan County, Washington</span><span>Calendar checked December 20, 2026</span></footer>
+</main>
+<dialog id="info" aria-labelledby="infoTitle">
+<h2 id="infoTitle">How this works</h2>
+<p>Island Stewards summarizes selected public decisions and meeting notices. Each brief links to the agency’s own information. Check that source for changes since December 19, 2026.</p>
+<p>“Have Your Say” helps you write to an agency. For a formal comment, follow the instructions and deadline in the official notice. A general inquiry may go to a different place.</p>
+<p>This edition is updated by hand. Follow the official notice for changes.</p>
+<label for="themeChoice">Reading colors</label><select id="themeChoice"><option value="auto">Use device setting</option><option value="light">Light paper</option><option value="dark">Dark teal</option></select>
+<form method="dialog"><button class="fill spaced">Close</button></form></dialog>
+<script>
+'use strict';
+const icons=[
+'M2 17Q6 14 10 17T18 17L22 16M2 21Q6 18 10 21T18 21L22 20M3 14L9 6L14 13L17 9L22 14M14 6A3 3 0 1 1 20 6',
+'M12 2C10 7 4 12 5 16A7 7 0 1 0 19 16C20 12 14 7 12 2ZM8 15Q8 19 12 19',
+'M14 7A4 4 0 1 1 6 7A4 4 0 1 1 14 7M2 21V19Q2 14 10 14T18 19V21M17 4Q23 7 17 11M19 14Q23 16 22 21',
+'M2 11L12 2L22 11M5 9V21H19V9M10 21V14H14V21',
+'M3 7H21V20H3ZM9 7V4H15V7M3 12Q12 16 21 12M11 13V16H13V13',
+'M3 14L12 11L21 14L18 19M3 14L6 19M6 13V7H18V13M10 7V4H14V7M2 21Q4 19 7 21T12 21T17 21T22 21M12 11V18',
+'M2 21Q3 14 8 10T9 3M22 21Q21 14 16 10T15 3M12 20V17M12 13V11M12 7V5',
+'M14 2L4 14H11L10 22L20 10H13Z',
+'M9 2L3 12H6L2 18H16L12 12H15ZM9 18V22M16 6L21 14H18L22 19H17M18 19V22',
+'M12 22C12 9 2 22 3 10Q10 10 12 17Q12 6 21 6Q22 16 12 16M12 13Q5 11 9 2Q16 7 12 13'
+];
+function icon(i,z=21){return '<svg width="'+z+'" height="'+z+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="'+icons[i]+'"/></svg>'}
+let seed=1222;function ran(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function tree(x,y,h,c){
+ let a='M0 -100';
+ for(let i=0;i<=15;i++){let v=-92+i*5.2,w=(i+2)*(.63+ran()*.72);a+='L'+w.toFixed(1)+' '+(v+5)+' '+(.38*w).toFixed(1)+' '+v}
+ a+='L1.2 -7 1 0 -1 0 -1.4 -8';
+ for(let i=15;i>=0;i--){let v=-92+i*5.2,w=(i+2)*(.66+ran()*.74);a+='L'+(-.4*w).toFixed(1)+' '+v+' '+(-w).toFixed(1)+' '+(v+6)}
+ return '<path transform="translate('+x+' '+y+') scale('+h/100+')" fill="'+c+'" d="'+a+'Z"/>'
+}
+function panorama(){
+ let s='<svg viewBox="0 0 900 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b1d5d6"/><stop offset=".54" stop-color="#fde7b9"/><stop offset="1" stop-color="#f2c87b"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#a9ceca"/><stop offset="1" stop-color="#679892"/></linearGradient></defs><rect width="900" height="210" fill="url(#sky)"/><circle cx="568" cy="87" r="39" fill="#e59b48"/>';
+ for(let i=0;i<13;i++)s+='<ellipse cx="'+ran()*900+'" cy="'+(15+ran()*67)+'" rx="'+(38+ran()*110)+'" ry="'+(1+ran()*5)+'" fill="#fff9e8" opacity=".31"/>';
+ s+='<path d="M0 125L280 81 325 96 372 75 407 92 434 87 474 101 506 93 575 116 596 113 662 81 677 83 743 47 885 23 922 144 0 144Z" fill="#88a6a2"/><path d="M0 87Q180 62 302 89T479 114L555 133H0M517 134Q630 119 672 99T900 79V140" fill="#497675"/><path fill="url(#sea)" d="M0 131H900V210H0Z"/>';
+ for(let i=0;i<112;i++){let y=131+ran()*79,x=ran()*900;s+='<path stroke="'+(Math.abs(x-556)<55?'#ffde93':ran()>.5?'#365e62':'#faf2ce')+'" opacity=".55" stroke-width="'+(ran()*2+.4)+'" d="M'+x+' '+y+'h'+(5+ran()*60)+'"/>'}
+ for(let j=0;j<2;j++){let c=['#305e57','#173e3c'][j],start=[608,733][j],base=[167,210][j];s+='<path fill="'+c+'" d="M'+start+' '+base+'L900 '+(base-68)+'V'+base+'Z"/>';for(let i=0;i<75;i++){let t=ran();s+=tree(start+t*(900-start),base-64*t+1,(8+ran()*(j?154:53))*Math.sqrt(t),c)}}
+ s+='<g stroke="#274d4a" fill="none" stroke-width="2" stroke-linecap="round"><path d="M443 51q8 -2 14 5q3 -6 11 -9M472 35q8 1 10 5q4 -6 11 -6M411 41q6 1 9 5q3 -5 9 -6"/></g><g transform="translate(526 151)"><path d="M-38 0H38L31 6H-32Z" fill="#254752"/><path d="M-29 0V-7H-19V-12H-10V-8H11V-12H20V-7H29V0Z" fill="#fff8df" stroke="#45605a" stroke-width="1"/><path d="M-26 -4H26M-15 -12V-17" stroke="#2b655c" stroke-width="2.2" stroke-dasharray="4 1"/></g></svg>';return s
+}
+// Grain and pigment fields are generated locally once and reused on every map.
+function paper(){
+ let c=document.createElement('canvas'),n=500;c.width=c.height=n;let d=c.getContext('2d');d.fillStyle='#888';d.fillRect(0,0,n,n);
+ for(let w of [12,33,94,230,500]){let t=document.createElement('canvas');t.width=t.height=w;let ctx=t.getContext('2d'),a=ctx.createImageData(w,w);for(let j=0;j<a.data.length;j+=4){a.data[j]=a.data[j+1]=a.data[j+2]=ran()*255;a.data[j+3]=255}ctx.putImageData(a,0,0);d.globalAlpha=w===500?.35:.34;d.drawImage(t,0,0,n,n)}
+ document.documentElement.style.setProperty('--grain','url('+c.toDataURL('image/jpeg',.86)+')')
+}
+
+
+// Public records only. Never embed the private workbook, form editor URLs or responses.
+const policies=[
+{"id": "housing", "level": "State", "status": "HB 1042 · Prefiled", "title": "A local tax refund for affordable housing?", "summary": "Cities, towns and counties could refund certain construction taxes if at least half the homes stay affordable for 40 years.", "facts": [["How would it work?", "Starting in 2028, participating local governments would refund their eligible taxes on materials and labor for approved projects. The developer would pay first and file annual reports for 40 years. Local planning and zoning rules would still apply."], ["Why it matters here", "In October 2026, San Juan County backed housing on Orcas, San Juan and Waldron. HB 1042 would give the County and Friday Harbor another option for future projects. The earlier awards do not establish eligibility for a refund."], ["Who might benefit?", "A refund could close a funding gap for a project that would otherwise stall. Households could gain homes with long-term affordability protections."], ["What could it cost?", "A local government would give up tax revenue and have to check compliance. Some projects might have gone ahead without a refund."], ["What is still unknown?", "How many additional homes would the refund make possible, at what rents or sale prices, and how much revenue would the County or town give up?"], ["Who decides?", "State lawmakers decide whether to pass HB 1042. If it becomes law, the County Council and Friday Harbor Town Council could each decide whether to participate after a public hearing."], ["Where can residents weigh in?", "Residents can ask lawmakers to change the affordability rules. If a local program is proposed, residents could comment on additional conditions at the local hearing. "]], "sources": [["Bill text", "https://lawfilesext.leg.wa.gov/Biennium/2027-28/Htm/Bills/House%20Bills/1042.htm"], ["Bill history", "https://app.leg.wa.gov/BillSummary/?BillNumber=1042&Year=2027"], ["Local housing awards", "https://www.sanjuancountywa.gov/m/newsflash/Home/Detail/2267"]], "agency": "Washington State Legislature", "contact": "https://leg.wa.gov/learn-and-participate/how-to-participate-in-the-lawmaking-process/", "role": "Copy your message and use the Legislature’s instructions to contact your legislators about HB 1042. Check the bill history for hearing dates and testimony options.", "hint": "What would you like lawmakers to consider before deciding on HB 1042?", "subject": "Washington HB 1042 (2027) and affordable housing in San Juan County"},
+{id:'land',level:'County',status:'Budget revision expected',title:'Two Land Bank purchases take different paths',
+summary:'The Talking Horse Ranch purchase on San Juan Island has stopped. The Tidewinds Lane parcel on Orcas could still be considered.',
+facts:[
+['What changed?','On December 15, the County Council rejected the Land Bank’s proposed 2027 budget amendment. The Land Bank expects to bring a revised budget back in winter 2027.'],
+['Why it matters here','The 122-acre ranch on Halvorsen Road will not be purchased under this deal. The 2.8 acres next to North Shore Preserve have a longer purchase window.'],
+['What to weigh','A purchase beside the preserve could help protect adjoining habitat. Buying and caring for land also takes resources that could go toward other projects.'],
+['What is still unknown?','Whether the revised budget will include Tidewinds Lane, what it would cost and how the land would be managed.'],
+['Who decides?','Land Bank staff work with the Commission on a revised budget. The County Council votes on it.'],
+['What you can do','Ask which criteria will guide the next budget. Check the agenda before attending. A regular meeting does not guarantee a discussion of either property.']],
+sources:[['Land Bank budget update','https://sjclandbank.org/san-juan-county-council-delays-approval-of-land-bank-budget-what-this-means-for-upcoming-land-acquisitions/'],['Commission agendas','https://sjclandbank.org/agendas-minutes/']],
+agency:'San Juan County Conservation Land Bank',email:'sjclandbank@sjclandbank.org',contact:'https://sjclandbank.org/contact/',role:'The office can answer questions about acquisitions and the revised budget. Check Council notices for formal testimony.',
+hint:'What should the Land Bank consider before including Tidewinds Lane in a revised budget?',subject:'Land Bank budget and Tidewinds Lane'},
+{id:'ferry',level:'State',status:'Service report',title:'Winter ferry service and island connections',
+summary:'Washington State Ferries added winter service. On-time performance rose from 89.9% in winter 2025 to 93.5% in winter 2026.',
+facts:[
+['What changed?','The state increased winter service on the San Juan Islands route in 2026. Washington State Ferries reports that 18 temporary jobs became permanent.'],
+['Why it matters here','A reliable departure can make the difference between getting home after an appointment and arranging an overnight stay.'],
+['What to weigh','Consistent staffing can help keep boats running. Even an on-time boat may leave too early for a shift or connecting bus.'],
+['What is still unknown?','Route averages do not show which trips work for each island or how much of the improvement came from the staffing change.'],
+['Who decides?','Washington State Ferries runs the service. The state Legislature makes funding decisions.'],
+['What you can do','Send WSF a specific trip example. Include the terminals, day of the week and times you need to arrive and return.']],
+sources:[['December 2026 service report (PDF)','https://wsdot.wa.gov/sites/default/files/2026-12/WSF-Report-SanJuanIslandsWinterService-December2026.pdf'],['Sailing schedules','https://wsdot.com/ferries/schedule/']],
+agency:'Washington State Ferries',contact:'https://apps.wsdot.wa.gov/travel/washington-state-ferries/contact-us?mode=General',role:'WSF takes feedback through its own form. Copy your message, open the form and paste it there for review.',hint:'Which sailing or connection works for you, or leaves you without a way home?',subject:'San Juan Islands winter ferry service'},
+{id:'monument',level:'Federal',status:'Adopted plan',title:'Managing the San Juan Islands National Monument',
+summary:'A federal plan guides how the Bureau of Land Management cares for monument lands across the islands.',
+facts:[
+['What changed?','The Bureau of Land Management (BLM) approved a long-term plan in January 2023. It sets goals for federal monument sites.'],
+['Why it matters here','At places such as Point Colville on Lopez, decisions about visitor use can affect both local access and sensitive shorelines. The plan applies only to monument lands.'],
+['What to weigh','Directing visitors to established routes can reduce disturbance. Concentrating foot traffic may also increase wear at popular sites.'],
+['What is still unknown?','The announcement does not establish a schedule for work at individual sites or a new comment period.'],
+['Who decides?','BLM manages the monument. It developed the plan in consultation with Coast Salish tribal governments and with input from other agencies and the public.'],
+['What you can do','Tell staff about a particular site or ask how to participate in an upcoming project. The plan itself has already been adopted.']],
+sources:[['Federal decision announcement','https://www.blm.gov/press-release/blm-approves-management-plan-san-juan-islands-national-monument'],['Monument office and sites','https://www.blm.gov/programs/national-conservation-lands/national-monuments/oregon-washington/san-juan-islands']],
+agency:'BLM San Juan Islands National Monument office',email:'blm_or_sanjuanislandsnm@blm.gov',contact:'https://www.blm.gov/programs/national-conservation-lands/national-monuments/oregon-washington/san-juan-islands',role:'The monument office can answer site questions and direct you to project notices. This is a general inquiry.',hint:'Which monument site are you writing about, and what have you observed there?',subject:'San Juan Islands National Monument'}];
+const district='https://www.sanjuanislandscd.org/agendas-and-minutes';
+const meetings=[
+...['01-07','02-11'].map(d=>({id:'marine-'+d,title:'Marine Resources Committee',start:'2027-'+d+'T09:00:00-08:00',end:'2027-'+d+'T12:00:00-08:00',where:'See host calendar for access',remote:'',notice:'https://www.sjcmrc.org/meetings-events/',agenda:'https://www.sjcmrc.org/meetings-events/',note:'Confirm location and participation details with the committee.'})),
+{id:'lopez-0119',title:'Lopez Fire Commissioners',start:'2027-01-19T16:00:00-08:00',end:'',where:'Station 41, 2228 Fisherman Bay Rd, Lopez Island',remote:'Zoom',notice:'https://www.lopezfire.org/board-meetings',agenda:'https://www.lopezfire.org/board-meetings',note:'End time unconfirmed. Check the board notice for access.'},
+{id:'opalco-0121',title:'OPALCO board meeting',start:'2027-01-21T08:30:00-08:00',end:'2027-01-21T15:00:00-08:00',where:'Check OPALCO for access',remote:'',notice:'https://www.opalco.com/events/',agenda:'https://www.opalco.com/events/',note:'Check membership and registration requirements before attending.'},
+{id:'lb-20270115',title:'Land Bank Commission',start:'2027-01-15T08:45:00-08:00',end:'2027-01-15T11:10:00-08:00',where:'Mullis Community Senior Center, 589 Nash Street, Friday Harbor',remote:'Teams',notice:'https://sjclandbank.org/events-calendar/',agenda:'https://sjclandbank.org/agendas-minutes/',note:'Regular public meeting. Check the agenda for topics and instructions for public comment.'},
+...['01-22','02-26','03-26','04-23'].map(d=>{const offset=d<'03-14'?'-08:00':'-07:00';return {id:'cd-2027'+d,title:'Conservation District Board',start:'2027-'+d+'T09:00:00'+offset,end:'2027-'+d+'T11:00:00'+offset,where:'San Juan Islands Conservation District, 915 Spring Street, Friday Harbor',remote:'Zoom',notice:district,agenda:district,note:'Regular Board of Supervisors meeting. Look beside this date for the agenda and Zoom link when posted.'}})];
+const $=id=>document.getElementById(id);
+$('symbol').innerHTML=icon(0,24);$('vista').innerHTML=panorama();paper();
+const art={
+housing:'<path fill="#678b78" d="M0 45L100 61V100H0Z"/><path fill="#92ac73" d="M0 78L100 58V100H0Z"/><path d="M55 72V52L71 40L89 52V72Z" fill="#f5e7c4"/><path d="M48 54L71 36L95 54H88L71 42L55 54Z" fill="#963f25"/><path d="M63 60H68V72H63Z M76 56H83V63H76Z" fill="#42696a"/><path d="M16 83V61L36 47L55 61V83Z" fill="#bb5535"/><path d="M11 63L36 43L61 63H54L36 50L18 63Z" fill="#fff1c9"/><path d="M23 65H30V73H23Z M36 68H44V83H36Z" fill="#ffe095"/><path d="M0 94Q49 87 100 80V100H0" fill="#587f56"/>'+tree(9,86,68,'#285755')+tree(95,88,57,'#214c45'),
+land:'<path d="M0 69Q31 34 100 66V100H0" fill="#a6b670"/><path d="M0 83Q53 74 100 61V100H0" fill="#64815d"/><path d="M0 99Q22 74 100 92V100H0" fill="#365f4b"/><path d="M42 74V59L57 50L73 59V74Z" fill="#a04b32"/><path d="M39 60L56 47L77 60H71L56 52L43 62" fill="#fffbe5"/><path d="M52 74V63H63V74" fill="#f6d18c"/>'+tree(17,84,68,'#285755')+tree(30,78,44,'#356359')+tree(88,79,39,'#2f5350'),
+ferry:'<path d="M0 40Q45 51 63 48L100 37V62H0" fill="#346161"/><path d="M0 54H100V100H0" fill="#67a6b1"/><path d="M5 64H94L82 73H16Z" fill="#214a50"/><path d="M14 64V48H21V41H33V48H65V41H78V48H85V64" fill="#fef6d8"/><path d="M17 53H82M16 59H81" stroke="#216057" stroke-width="3.4" stroke-dasharray="5 1.5"/><path d="M72 41V29M44 47V37H50V47" stroke="#214a50" stroke-width="2" fill="#214a50"/><path d="M0 76H41M53 79H100M13 87H58M60 95H81" stroke="#e9eacf" stroke-width="2"/>',
+monument:'<path d="M0 56H100V100H0" fill="#669ba0"/><path d="M0 50L35 62L40 74L80 89L68 97L0 100" fill="#435858"/><path d="M0 48L39 59L59 82L19 73L0 76" fill="#57774f"/>'+tree(14,65,65,'#214c45')+tree(30,68,48,'#315747')+'<path d="M50 20q5 -2 9 3q3 -5 8 -5M70 15q5 -2 8 3q3 -5 7 -5M53 66H78M70 72H97M87 86H100" stroke="#33585a" stroke-width="1.8" fill="none"/>'};
+function addDispatch(){
+ const strip=document.createElement('div');strip.className='storylink';strip.dataset.filter='State';
+ strip.innerHTML='<button class="link" data-go="dispatch">Read the Dispatch</button><span class="small">Try the 20-home example</span>';
+ $('brief-housing').after(strip)
+}
+function link(label,url){return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'}
+$('briefs').innerHTML=policies.map(p=>'<details class="card '+p.level.toLowerCase()+'" data-filter="'+p.level+'" id="brief-'+p.id+'"><summary class="summary"><div class="picture" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f5deb5"/><circle cx="69" cy="27" r="15" fill="#e2a052"/><path d="M0 45Q24 31 53 48T100 39V100H0" fill="#799c90"/>'+art[p.id]+'</svg></div><div><div class="meta"><span class="tag">'+p.level+'</span><span class="status">'+p.status+'</span></div><h3>'+p.title+'</h3><p>'+p.summary+'</p><span class="open"></span></div></summary><div class="brief"><dl>'+p.facts.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'<dt>Official sources</dt><dd class="sources">'+p.sources.map(s=>link(...s)).join('')+'</dd></dl><div class="buttons"><button class="fill" data-write="'+p.id+'">'+(p.id==='housing'?'Draft a message to lawmakers':'Write to the agency')+'</button>'+(p.id==='land'?'<button data-go="calendar">Meeting calendar</button>':'')+'</div></div></details>').join('');
+addDispatch();
+for(const a of document.querySelectorAll('a[href^="https"]')){a.target='_blank';a.rel='noopener noreferrer'}
+function filter(level){
+ document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===level)));
+ document.querySelectorAll('[data-filter]').forEach(d=>d.hidden=level!=='All'&&level!==d.dataset.filter)
+}
+function show(id){
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===id)));
+ const h=$(id).querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});
+ if(document.querySelector('nav').getBoundingClientRect().top<0)document.querySelector('nav').scrollIntoView({block:'start'});
+}
+$('about').onclick=()=>$('info').showModal();
+function datePart(value,options){return new Date(value).toLocaleString('en-US',{timeZone:'America/Los_Angeles',...options})}
+const time=value=>datePart(value,{hour:'numeric',minute:'2-digit'}).toLowerCase();
+function eventHTML(m,full){
+ const date='<time class="date" datetime="'+m.start+'"><span>'+datePart(m.start,{month:'short'})+'</span><b>'+datePart(m.start,{day:'numeric'})+'</b><small>'+datePart(m.start,{year:'numeric'})+'</small></time>';
+ return '<article class="event">'+date+'<div><h3>'+m.title+'</h3><b class="time">'+datePart(m.start,{weekday:'short'})+' · '+time(m.start)+(m.end?' – '+time(m.end):'')+'</b><div class="small">'+m.where+(m.remote?' or '+m.remote:'')+'</div>'+(full?'<p>'+m.note+'</p><div class="sources">'+(m.notice!==m.agenda?link('Meeting notice',m.notice):'')+link('Official schedule and access',m.agenda)+'</div>'+(m.end?'<button class="link" data-ics="'+m.id+'">Add to calendar (.ics)</button>':''):'')+'</div></article>'
+}
+function refresh(){
+ const upcoming=meetings.filter(m=>Date.parse(m.end||m.start)>Date.now()).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+ const empty='<p>No upcoming dates are listed here. Check the organizations’ calendars for new notices.</p>';
+ $('next').innerHTML=upcoming.slice(0,2).map(m=>eventHTML(m,false)).join('')||empty;
+ $('meetings').innerHTML=upcoming.map(m=>eventHTML(m,true)).join('')||empty
+}
+refresh();window.addEventListener('pageshow',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+function downloadEvent(id){
+ const m=meetings.find(v=>v.id===id);
+ const utc=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const escICS=t=>t.replace(/[\\,;]/g,x=>'\\'+x);
+ const fields=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Island Stewards//Public Meetings//EN','BEGIN:VEVENT','UID:'+id+'@islandstewards.org','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(m.start),'DTEND:'+utc(m.end),'SUMMARY:'+escICS(m.title),'LOCATION:'+escICS(m.where+(m.remote?' or '+m.remote:'')),'DESCRIPTION:Check the agenda and remote options before attending. '+m.agenda,'URL:'+m.notice,'END:VEVENT','END:VCALENDAR',''];
+ const blob=new Blob([fields.map(s=>s.replace(/(.{70})(?=.)/g,'$1\r\n ')).join('\r\n')],{type:'text/calendar;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+}
+const topic=$('topic'), fields=['point','benefit','concern','change','draft'],saved={};
+let active;
+policies.forEach(p=>topic.add(new Option(p.title,p.id)));
+const statusMessage=t=>$('notice').textContent=t;
+function actions(){
+ const mail=$('mail'),isEmail=!!active.email;
+ mail.hidden=!isEmail||!$('useAddress').checked;
+ $('feedback').hidden=isEmail;
+ if(!isEmail){$('feedback').textContent=active.id==='housing'?'Legislature participation guide':'Open WSF feedback form';$('feedback').href=active.contact;$('feedback').target='_blank';$('feedback').rel='noopener noreferrer'}
+ else $('feedback').removeAttribute('href');
+}
+function choose(id){
+ if(active){
+ const old=saved[active.id]={visible:!$('output').hidden,open:$('more').open,use:active.email?$('useAddress').checked:false};
+ fields.forEach(k=>old[k]=$(k).value);
+ }
+ active=policies.find(p=>p.id===id);topic.value=id;
+ const current=saved[id]||{};
+ fields.forEach(k=>$(k).value=current[k]||'');
+ $('output').hidden=!current.visible;$('more').open=!!current.open;
+ $('hint').textContent=active.hint;$('recipient').textContent=active.agency;
+ $('address').innerHTML=active.email?'<label class="check"><input id="useAddress" type="checkbox"> <span>Address my email to '+active.email+'</span></label>':'';
+ if(active.email){$('useAddress').checked=current.use!==false;$('useAddress').onchange=actions}
+ $('explain').textContent=active.role;$('contactSource').innerHTML=link('Official contact page',active.contact);
+ statusMessage('');actions();
+}
+topic.onchange=()=>choose(topic.value);
+choose(policies[0].id);
+$('review').onclick=()=>{
+ filter('All');show('watch');const d=$('brief-'+active.id);d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:'start'});
+};
+$('make').onclick=()=>{
+ const parts=fields.slice(0,4).map(k=>$(k).value.trim());
+ if(!parts.some(Boolean)){statusMessage('Write a question or add a detail first.');$('point').focus();return}
+ if(!$('output').hidden&&$('draft').value.trim()&&!confirm('Replace your edited draft with a new draft from the fields above?'))return;
+ const labels=['','Potential benefit','Concern','Suggested change'];
+ $('draft').value=['Hello,','I’m writing about '+active.subject+'.',...parts.map((v,i)=>v&&i?labels[i]+'\n'+v:v),'Thank you for considering my comments.'].filter(Boolean).join('\n\n');
+ $('output').hidden=false;actions();statusMessage('');$('draft').focus();$('draft').setSelectionRange(0,0)
+};
+$('copy').onclick=async()=>{
+ if(!$('draft').value.trim())return statusMessage('Your draft is empty.');
+ try{await navigator.clipboard.writeText($('draft').value);statusMessage('Message copied.')}
+ catch(e){$('draft').focus();$('draft').select();statusMessage('Text selected. Use your device’s Copy command.')}
+};
+$('mail').onclick=()=>{
+ if(!active.email||!$('useAddress').checked)return;
+ const body=$('draft').value.trim();if(!body)return statusMessage('Your draft is empty.');
+ const url='mailto:'+active.email+'?subject='+encodeURIComponent(active.subject)+'&body='+encodeURIComponent(body);
+ if(url.length>1900)return statusMessage('This draft is long. Copy the message into your email app to keep the whole text.');
+ statusMessage('If your email app doesn’t open, copy the message and address.');location.href=url
+};
+for(const k of fields){
+ $(k).addEventListener('input',()=>statusMessage(k!=='draft'&&!$('output').hidden?'Choose Prepare my draft again to include these changes.':''))
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return;
+ const {level,view,go,write,ics}=b.dataset;
+ if(level)filter(level);
+ if(view||go)show(view||go);
+ if(write){choose(write);show('say')}
+ if(ics)downloadEvent(ics)
+});
+function openHousing(){
+ filter('All');show('watch');const node=$('brief-housing');node.open=true;
+ node.querySelector('summary').focus({preventScroll:true});node.scrollIntoView({block:'start'})
+}
+let share=50;
+function illustrate(){
+ const count=Number($('units').value), minimum=Math.ceil(count*share/100);
+ $('unitCount').textContent=count;
+ $('math').textContent='At least '+minimum+' of '+count+' homes would have to remain affordable for 40 years.';
+ $('homes').innerHTML=Array.from({length:count},(_,i)=>'<svg viewBox="0 0 40 40"><path stroke="#3a6c5e" stroke-width="1.6" fill="'+(i<minimum?'#206455':'#fbfaf2')+'" d="M3 17L20 3L37 17V37H3Z"/><path fill="'+(i<minimum?'#f8d58e':'#b7cabe')+'" d="M15 37V22H25V37Z"/></svg>').join('');
+ document.querySelectorAll('[data-share]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.share===share)));
+}
+$('units').oninput=illustrate;illustrate();
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{share=+b.dataset.share;illustrate()});
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=openHousing);
+if(location.hash==='#dispatch-hb1042')show('dispatch');
+if(location.hash==='#calendar')show('calendar');
+const deviceTheme=window.matchMedia('(prefers-color-scheme: dark)');
+function setReadingTheme(){
+ const mode=$('themeChoice').value;
+ document.documentElement.dataset.theme=mode==='auto'?(deviceTheme.matches?'dark':'light'):mode
+}
+$('themeChoice').onchange=setReadingTheme;
+if(deviceTheme.addEventListener)deviceTheme.addEventListener('change',setReadingTheme);
+setReadingTheme();
+</script></body></html>
