@@ -475,4 +475,78 @@ if (window.parent !== window && new URLSearchParams(location.search).get('embed'
     report();
   });
 }
-</script></body></html>
+</script><!-- IS_COMMUNITY_2 --><script>(function cb3Attach_(links){
+  const make=(tag,cls,words)=>{
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(words)node.textContent=words;
+    return node;
+  };
+  const action=(entry,label)=>{
+    const a=make('a','is31-link',label+' ↗');
+    a.href=entry.url;a.rel='noopener noreferrer';a.target='_blank';
+    a.setAttribute('aria-label',label+' · '+entry.name+' · Google Forms, opens in a new tab');
+    return a;
+  };
+  const style=make('style','',`
+    .is31-panel{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;color:var(--ink);overflow-wrap:anywhere}
+    .is31-panel .is31-title{font:600 25px/1.2 Georgia,serif;color:inherit;margin:0 0 5px}
+    .is31-panel .is31-note,.is31-side .is31-note{font:15px/1.46 Arial,sans-serif;color:var(--muted);margin:0 0 14px}
+    .is31-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:12px}
+    .is31-path{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--white);border-radius:13px;padding:16px;gap:10px}
+    .is31-path:first-child{background:#e4f2ea;border-color:#92bdab}
+    [data-theme=dark] .is31-path:first-child{background:#1b4239;border-color:#689e8a}
+    .is31-path .is31-sub{font:600 20px/1.2 Georgia,serif;color:var(--ink);margin:0}
+    .is31-path .is31-copy,.is31-side .is31-copy{font:16px/1.45 Arial,sans-serif;color:var(--ink);margin:0 0 4px}
+    .is31-path .is31-subtle{font:14px/1.45 Arial,sans-serif;color:var(--muted);margin:0}
+    .is31-path button[data-write],a.is31-link{display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;max-width:100%;min-height:46px;margin-top:auto;padding:10px 12px;border:1px solid var(--green);border-radius:9px;white-space:normal;overflow-wrap:anywhere;font:700 16px/1.35 Arial,sans-serif;letter-spacing:normal;text-decoration:none;cursor:pointer}
+    .is31-path button[data-write]{background:transparent;color:var(--green)}
+    a.is31-link,a.is31-link:visited{background:var(--green);color:var(--paper)}
+    a.is31-link:hover,.is31-path button[data-write]:hover{text-decoration:underline;text-underline-offset:3px}
+    a.is31-link:focus-visible,.is31-path button[data-write]:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+    .is31-panel .is31-end{font:15px/1.45 Arial,sans-serif;margin:14px 0 0;color:var(--ink)}
+    .is31-side a.is31-link{margin:10px 0}
+    @media(max-width:590px){.is31-grid{grid-template-columns:minmax(0,1fr)}.is31-path{padding:14px}}
+  `);
+  document.head.append(style);
+  const select=document.getElementById('topic');
+  const sidebar=Array.from(document.querySelectorAll('aside p')).find(p=>p.textContent.trim().startsWith('No Island Stewards questionnaire is open here.'));
+  if(sidebar&&select){
+    const area=make('div','is31-side');
+    sidebar.replaceWith(area);
+    const sync=()=>{
+      const entry=links.find(v=>v.id===select.value);
+      area.textContent='';
+      if(!entry){area.append(make('p','is31-note','No community questionnaire is linked for this topic. You can still draft a letter.'));return;}
+      area.append(make('p','is31-copy','You can also contribute to a community report. Your letter stays separate and won’t be copied.'),
+        action(entry,'Share my perspective'),make('p','is31-note',entry.name+' · Opens Google Forms in a new tab. You choose whether your answers can be counted.'));
+    };
+    select.addEventListener('change',sync);
+    document.addEventListener('click',e=>{if(e.target.closest('[data-write]'))setTimeout(sync,0)});
+    sync();
+  }
+  for(const entry of links){
+    const card=document.getElementById('brief-'+entry.id);
+    if(!card)continue;
+    const box=card.querySelector('.brief'),write=card.querySelector('button[data-write]');
+    if(!box||!write||!box.contains(write)||write.dataset.write!==entry.id||box.querySelector('[data-is-community]'))continue;
+    const buttons=write.closest('.buttons');
+    if(!buttons||!box.contains(buttons))continue;
+    const panel=make('div','is31-panel');panel.dataset.isCommunity='yes';
+    const grid=make('div','is31-grid'),group=make('div','is31-path'),letter=make('div','is31-path');
+    group.append(make('h5','is31-sub','Community report'),
+      make('p','is31-copy','Answer any questions you like. With your permission, Island Stewards may count your answers and summarize your views for decision-makers without naming or quoting you.'),
+      make('p','is31-subtle',entry.name+' · Opens Google Forms in a new tab.'),action(entry,'Share my perspective'));
+    letter.append(make('h5','is31-sub','Individual letter'),
+      make('p','is31-copy','Write directly to the people making the decision. We’ll help you draft a message you can review, edit and send yourself.'),
+      make('p','is31-subtle','Your draft stays in this tab. Nothing is sent automatically.'));
+    grid.append(group,letter);
+    panel.append(make('h4','is31-title','Have your say'),make('p','is31-note','Choose either option or both. A questionnaire response is not a signature.'),grid,
+      make('p','is31-end',entry.county?'For official comments, check the County’s deadline and submission instructions above. Do not wait for a community report.':'For official testimony, follow the instructions and deadlines in the legislative record above.'));
+    buttons.parentNode.insertBefore(panel,buttons);
+    write.textContent='Draft my letter';write.classList.remove('fill');
+    write.setAttribute('aria-label','Draft my letter · '+entry.ref);
+    letter.append(write);
+    if(!buttons.children.length)buttons.hidden=true;
+  }
+})([{"id":"web-WA-2027-5057","url":"https://docs.google.com/forms/d/e/1FAIpQLSerXVzoK07I-aSzWt2Xk4uaeAFcLVpK-809aHy70a8UdYNYZQ/viewform","name":"Wildfire and home insurance","ref":"SB 5057","county":false},{"id":"web-WA-2027-5074","url":"https://docs.google.com/forms/d/e/1FAIpQLSerXVzoK07I-aSzWt2Xk4uaeAFcLVpK-809aHy70a8UdYNYZQ/viewform","name":"Wildfire and home insurance","ref":"SB 5074","county":false},{"id":"housing","url":"https://docs.google.com/forms/d/e/1FAIpQLSdfJoAoM5ixs00o_0g8n3Oc8D7gB7bhIUHX3FYFeN966RT4Qg/viewform","name":"Housing and accessibility","ref":"HB 1042","county":false},{"id":"web-WA-2027-1044","url":"https://docs.google.com/forms/d/e/1FAIpQLSdfJoAoM5ixs00o_0g8n3Oc8D7gB7bhIUHX3FYFeN966RT4Qg/viewform","name":"Housing and accessibility","ref":"HB 1044","county":false},{"id":"web-WA-2027-1058","url":"https://docs.google.com/forms/d/e/1FAIpQLSfQ_3Spi_2Ov50YMLkXMPZL4eRcGm-3NK932JNfAlu9N2T_Ww/viewform","name":"Tourism and community priorities","ref":"HB 1058","county":false},{"id":"web-WA-2027-5055","url":"https://docs.google.com/forms/d/e/1FAIpQLSfTWHexZiJLMGpBhS99aW73mL4SssNJ0jWpYRhfzTYw21PKhg/viewform","name":"Electricity storage and household energy costs","ref":"SB 5055","county":false},{"id":"web-WA-2027-5135","url":"https://docs.google.com/forms/d/e/1FAIpQLSfTWHexZiJLMGpBhS99aW73mL4SssNJ0jWpYRhfzTYw21PKhg/viewform","name":"Electricity storage and household energy costs","ref":"SB 5135","county":false},{"id":"web-WA-2027-1060","url":"https://docs.google.com/forms/d/e/1FAIpQLSd5jai35FfFgM9sBJ2Xexa12RT5xzeo1CzkXv7oEXq4miIVMQ/viewform","name":"Shore power and shoreline review","ref":"HB 1060","county":false},{"id":"web-WA-2027-5101","url":"https://docs.google.com/forms/d/e/1FAIpQLSdVC5Zs0UgNBkBXwE_Wf8DophEp8svSPhx8-lMNVf9CUKog5A/viewform","name":"Ground ambulance payments","ref":"SB 5101","county":false},{"id":"web-SEPA-202605108","url":"https://docs.google.com/forms/d/e/1FAIpQLScfLIoQOVynwZ9upprs5qQL-p64wL9wF6u6k2iiGHnWNYE3tg/viewform","name":"Eastsound substation","ref":"BUILD-26-0343","county":true}]);</script><!-- /IS_COMMUNITY_2 --></body></html>
